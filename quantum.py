@@ -52,7 +52,11 @@ def initialize():
             lines = (ROOT / "发言样本.txt").read_text(encoding="utf-8-sig").splitlines()
             if len(lines) != 50 or not all(lines):
                 raise ValueError("初始样本应包含 50 条非空发言。")
-            con.executemany("INSERT INTO speech VALUES (?, ?)", enumerate(lines, 1))
+            rows = dict(enumerate(lines, 1))
+            demo = checked(json.loads((ROOT / "demo-analysis.json").read_text(encoding="utf-8")), rows)
+            con.executemany("INSERT INTO speech VALUES (?, ?)", rows.items())
+            con.execute("INSERT OR IGNORE INTO analysis VALUES (?, ?)",
+                        (signature(rows), json.dumps(demo, ensure_ascii=False)))
 
 
 def speeches():
