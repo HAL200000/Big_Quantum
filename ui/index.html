@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大量子</title><style>/*APP_CSS*/</style></head>
+<body><header class="top"><div class="brand"><img class="logo" src="{{LOGO_PNG}}" alt=""><span>大量子</span></div>
+<nav aria-label="投票导航"><button data-view="map" class="current">投票概览</button><button data-view="other">其他表态</button><button data-view="people">发言档案</button></nav>
+<div class="host-tools"><button id="meetings" class="action">会议管理</button><button id="hosting" class="action" hidden>邀请参与</button><button id="analyze" class="action"><span class="refresh-icon" aria-hidden="true">⟳</span> <span>重新归纳</span></button></div></header>
+<main><div class="meeting-title"><h1 class="topic">{{POLL_TOPIC}}</h1><span id="meetingState" hidden></span></div>
+<div id="feedback" role="status" hidden></div>
+<section id="mapView" aria-label="投票概览"><div id="space"><canvas id="glass" aria-hidden="true"></canvas><div id="bubbles"></div></div></section>
+<section id="listView" hidden></section>
+</main>
+<dialog id="detail" aria-labelledby="detailHeading"><div class="dialog-content" id="detailContent"></div><button class="close" id="closeDetail" aria-label="关闭详情" autofocus>×</button></dialog>
+<dialog id="editor" aria-labelledby="editHeading"><form id="editForm"><div class="overline" id="editPerson"></div><h2 id="editHeading">修改发言</h2><textarea maxlength="1000" required aria-label="成员原话"></textarea><p id="editError" role="status"></p><div class="actions"><button type="button" class="small" id="cancelEdit">取消</button><button type="submit" class="action">保存并归纳</button></div></form></dialog>
+<dialog id="meetingPanel" aria-labelledby="meetingHeading"><div class="dialog-content">
+<h2 id="meetingHeading">会议管理</h2>
+<div class="meeting-bar"><h3>我的会议</h3><button class="action" id="newMeeting">新建会议</button></div>
+<div id="meetingList" aria-label="会议列表"></div>
+<form id="createPoll" hidden><label for="newTopic">新会议主题</label><input id="newTopic" maxlength="160" required placeholder="例如：这次团建，你最希望安排什么活动？">
+<p id="switchNotice" class="host-hint"></p><div class="actions"><button type="button" class="small" id="cancelCreate">取消</button><button class="action" type="submit" id="startMeeting">开始收集发言</button></div></form>
+<p id="meetingError" role="status"></p></div><button class="close" id="closeMeetings" aria-label="关闭会议管理">×</button></dialog>
+<dialog id="confirmMeeting" aria-labelledby="confirmHeading" aria-describedby="confirmText"><div class="dialog-content">
+<h2 id="confirmHeading"></h2><p id="confirmText"></p>
+<div class="actions"><button class="small" id="cancelMeetingAction" autofocus>取消</button><button class="action" id="applyMeetingAction"></button></div>
+</div></dialog>
+<dialog id="hostPanel" aria-labelledby="hostHeading"><div class="dialog-content">
+<h2 id="hostHeading">参与邀请</h2>
+<section id="invite" hidden><p id="liveTopic"></p><p id="liveCount"></p>
+<img id="joinQR" width="190" height="190" alt="参与本场投票的二维码" hidden>
+<label for="joinURL" id="linkType"></label><input id="joinURL" readonly>
+<p id="netMessage" class="host-hint" role="status"></p>
+<div class="actions"><button class="small" id="copyJoin">复制链接</button><button class="action" id="remote">开启异地参与</button></div>
+<div class="actions end-actions"><button class="small" id="finishPoll">结束收集</button></div></section>
+<p id="hostError" role="status"></p>
+</div><button class="close" id="closeHost" aria-label="关闭主持面板">×</button></dialog>
+<script>/*GLASS_JS*/</script><script>/*BUBBLES_JS*/</script><script>/*APP_JS*/</script></body></html>

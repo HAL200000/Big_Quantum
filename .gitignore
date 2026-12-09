@@ -1,0 +1,26 @@
+# Local configuration and credentials
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.log
+
+# Local meeting data and SQLite sidecars
+*.sqlite*
+*.db
+*.db-*
+
+# Development environment
+.venv/
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local source material (the public edition of the introduction is README.md)
+/宣传.md
+*.pdf
